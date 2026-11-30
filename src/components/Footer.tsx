@@ -45,7 +45,7 @@ export default function Footer({ onScrollToTop }: FooterProps) {
 
           {/* Quick links footer navigations */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-slate-400">
-            {['home', 'about', 'skills', 'projects', 'experience', 'contact'].map((section) => (
+            {['home', 'about', 'skills', 'projects', 'experience', 'certificates', 'contact'].map((section) => (
               <button
                 key={section}
                 onClick={() => handleNavClick(section)}

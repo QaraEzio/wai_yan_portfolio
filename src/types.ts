@@ -40,3 +40,16 @@ export interface ContactMessage {
   message: string;
   timestamp: string;
 }
+
+export interface Certificate {
+  id: string;
+  code: string;
+  title: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  description: string;
+  skills: string[];
+  image: string;
+  verifyUrl?: string;
+}

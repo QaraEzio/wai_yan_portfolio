@@ -10,6 +10,36 @@
   --color-brand-blue: #74b3e2;
   --color-brand-darkblue: #3b82f6;
   --color-slate-950: #0b0f19;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-folder-back: var(--folder-back);
+  --color-folder-front: var(--folder-front);
+  --color-folder-tab: var(--folder-tab);
+}
+
+:root {
+  --background: #f7fbfe;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #74b3e2;
+  --accent-foreground: #ffffff;
+  --border: #e2e8f0;
+  --primary-foreground: #ffffff;
+  --folder-back: #5a9bd4;
+  --folder-front: #74b3e2;
+  --folder-tab: #4788c7;
 }
 
 html {

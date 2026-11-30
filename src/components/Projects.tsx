@@ -1,13 +1,11 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { ExternalLink, Github, Layers, Code, Sparkles, X, Terminal, CheckCircle } from 'lucide-react';
+import { ExternalLink, Github, Layers, X, Terminal, CheckCircle } from 'lucide-react';
 import { Project } from '../types';
-// @ts-ignore: Allow importing image asset without a dedicated module declaration
-
+import { AnimatedFolder, FolderProject } from './ui/3d-folder';
 import pjimage_1 from '../assets/images/greenstack.png';
-// @ts-ignore: Allow importing image asset without a dedicated module declaration
 import pjimage_2 from '../assets/images/info_ass.png';
-// @ts-ignore: Allow importing image asset without a dedicated module declaration
 import pjimage_3 from '../assets/images/expense.png';
 import pjimage_4 from '../assets/images/benkyobox.png';
 
@@ -94,10 +92,28 @@ export default function Projects() {
     // }
   ];
 
-  // Filtering Logic
-  const filteredProjects = selectedCategory === 'All'
-    ? projects
-    : projects.filter(p => p.category === selectedCategory);
+  // Folder groupings filtered by selectedCategory
+  const folderGroups = [
+    {
+      category: 'Web App' as const,
+      title: 'Web Applications',
+      projects: projects.filter((p) => p.category === 'Web App'),
+    },
+    {
+      category: 'Mobile App' as const,
+      title: 'Mobile Applications',
+      projects: projects.filter((p) => p.category === 'Mobile App'),
+    },
+  ].filter(
+    (group) =>
+      group.projects.length > 0 &&
+      (selectedCategory === 'All' || group.category === selectedCategory),
+  );
+
+  const handleViewProject = (folderProject: FolderProject) => {
+    const found = projects.find((p) => p.id === folderProject.id);
+    if (found) setActiveProjectModal(found);
+  };
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden bg-white z-10">
@@ -131,74 +147,21 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Projects Grid with entry effects */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((proj) => (
-              <motion.div
-                layout
-                key={proj.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4 }}
-                className="bg-white rounded-3xl border border-slate-150 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group h-full cursor-pointer"
-                onClick={() => setActiveProjectModal(proj)}
-                id={`project-card-${proj.id}`}
-              >
-                {/* Visual Image container */}
-                <div className="relative aspect-video overflow-hidden bg-slate-100">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                  />
-                  {/* Category Pill Tag Overlay */}
-                  <span className="absolute top-4 left-4 text-xs font-bold text-blue-600 bg-white/95 rounded-full px-3 py-1 shadow-sm font-sans mix-blend-normal">
-                    {proj.category}
-                  </span>
-
-                  {/* Featured Tag (If featured) */}
-                  {proj.featured && (
-                    <span className="absolute top-4 right-4 text-[10px] font-semibold text-white bg-amber-500 rounded-full px-2.5 py-1 uppercase tracking-wider flex items-center space-x-1 shadow-sm">
-                      <Sparkles className="w-3 h-3" />
-                      <span>Featured</span>
-                    </span>
-                  )}
-                  
-                  {/* Dark Visual Overlay on card hover */}
-                  <div className="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="bg-white/95 text-slate-800 text-xs font-bold tracking-wide hover:shadow-md px-4 py-2 rounded-xl scale-90 group-hover:scale-100 transition-all duration-300">
-                      Learn More & View Specs
-                    </span>
-                  </div>
-                </div>
-
-                {/* Info Container */}
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="font-display font-bold text-xl text-slate-800 mb-2 group-hover:text-blue-500 transition-colors duration-200 leading-snug">
-                    {proj.title}
-                  </h3>
-                  <p className="text-slate-500 font-sans text-sm font-light leading-relaxed mb-6 flex-grow">
-                    {proj.description}
-                  </p>
-
-                  {/* Tag List */}
-                  <div className="flex flex-wrap gap-1.5 mt-auto">
-                    {proj.tags.map(tag => (
-                      <span
-                        key={tag}
-                        className="text-[11px] font-semibold text-slate-500 bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+        {/* 3D Animated Folders Showcase */}
+        <div className="flex flex-wrap items-center justify-center gap-8" id="projects-grid">
+          {folderGroups.map((group) => (
+            <div key={group.category}>
+              <AnimatedFolder
+                title={group.title}
+                projects={group.projects.map((p) => ({
+                  id: p.id,
+                  image: p.image,
+                  title: p.title,
+                }))}
+                onViewProject={handleViewProject}
+              />
+            </div>
+          ))}
         </div>
 
         {/* View All Projects on GitHub Button */}
@@ -216,9 +179,11 @@ export default function Projects() {
         </div>
 
         {/* Project Details Modal Popover */}
-        <AnimatePresence>
-          {activeProjectModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4" id="project-detail-modal">
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <AnimatePresence>
+              {activeProjectModal && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" id="project-detail-modal">
               {/* Backing backdrop screen with blur */}
               <motion.div
                 initial={{ opacity: 0 }}
@@ -333,8 +298,10 @@ export default function Projects() {
 
               </motion.div>
             </div>
+              )}
+            </AnimatePresence>,
+            document.body,
           )}
-        </AnimatePresence>
 
       </div>
     </section>

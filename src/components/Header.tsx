@@ -16,6 +16,7 @@ export default function Header({ onResumeClick }: HeaderProps) {
     { label: 'Skills', id: 'skills' },
     { label: 'Projects', id: 'projects' },
     { label: 'Experience', id: 'experience' },
+    { label: 'Certificates', id: 'certificates' },
     { label: 'Contact', id: 'contact' },
   ];
 

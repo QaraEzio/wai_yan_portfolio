@@ -5,6 +5,7 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
+import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import FloatingBubbles from './components/FloatingBubbles';
@@ -66,6 +67,9 @@ export default function App() {
 
         {/* TIMELINE BRANCHES (UCSY & PROF) */}
         <Experience />
+
+        {/* INTERACTIVE CERTIFICATES FOLDER */}
+        <Certificates />
 
         {/* SECURE CONTACT FORM LOG */}
         <Contact />

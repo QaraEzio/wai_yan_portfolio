@@ -30,7 +30,7 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.1, ease: 'easeOut' }}
-          className="font-display font-bold text-6xl sm:text-7xl md:text-8 text-slate-800 tracking-tight leading-none mb-4"
+          className="font-display font-bold text-6xl sm:text-7xl md:text-8xl text-slate-800 tracking-tight leading-none mb-4"
           id="hero-main-name"
         >
           Wai Yan <span className="text-blue-400 font-extrabold">Htet</span>

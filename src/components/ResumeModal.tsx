@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { X, Mail, MapPin, GraduationCap, Phone, Download, Printer, Eye, FileText, Globe, ExternalLink, Award } from 'lucide-react';
-// @ts-ignore: Allow importing image asset without a dedicated module declaration
 import profileImagePath from '../assets/images/profile.jpg';
- //@ts-ignore: Allow importing image asset without a dedicated module declaration
 import resumeImagePath from '../assets/images/Wai Yan Htet Resume.jpg';
 interface ResumeModalProps {
   isOpen: boolean;
