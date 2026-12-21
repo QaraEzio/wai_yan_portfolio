@@ -34,31 +34,31 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: 12 }}
         transition={{ type: 'spring', damping: 25 }}
-        className="bg-white rounded-3xl overflow-hidden w-full max-w-4xl shadow-2xl relative z-10 max-h-[92vh] flex flex-col print:shadow-none print:rounded-none print:w-full print:max-w-none print:max-h-none print:static"
+        className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden w-full max-w-4xl shadow-2xl relative z-10 max-h-[92vh] flex flex-col print:shadow-none print:rounded-none print:w-full print:max-w-none print:max-h-none print:static print:bg-white"
         id="resume-modal-container"
       >
         {/* Printable Control Bar (Hidden on Print) */}
-        <div className="px-6 py-4 bg-slate-50 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 flex-shrink-0 print:hidden">
+        <div className="px-6 py-4 bg-slate-50 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 flex-shrink-0 print:hidden">
           
           {/* Header Title with Subtitle */}
-          <div className="flex items-center space-x-3 text-slate-800 self-start sm:self-center">
-            <span className="p-2 rounded-xl bg-blue-50 text-blue-500 shadow-3xs">
+          <div className="flex items-center space-x-3 text-slate-800 dark:text-slate-100 self-start sm:self-center">
+            <span className="p-2 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-500 dark:text-blue-400 shadow-3xs">
               <GraduationCap className="w-5 h-5 animate-pulse" />
             </span>
             <div>
-              <span className="font-display font-bold text-sm tracking-tight text-slate-800 block">Wai Yan Htet Curriculum Vitae</span>
-              <span className="text-[10px] text-slate-400 font-mono">Specialized Software Engineer • UCSY</span>
+              <span className="font-display font-bold text-sm tracking-tight text-slate-800 dark:text-slate-100 block">Wai Yan Htet Curriculum Vitae</span>
+              <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">Specialized Software Engineer • UCSY</span>
             </div>
           </div>
 
           {/* Interactive tab switches row */}
-          <div className="flex items-center bg-slate-150 p-1.5 rounded-2xl gap-1">
+          <div className="flex items-center bg-slate-150 dark:bg-slate-800 p-1.5 rounded-2xl gap-1">
             <button
               onClick={() => setActiveTab('image')}
               className={`flex items-center space-x-2 px-4 py-1.5 rounded-xl transition-all text-xs font-semibold cursor-pointer ${
                 activeTab === 'image'
-                  ? 'bg-white text-blue-500 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-white dark:bg-slate-700 text-blue-500 dark:text-blue-300 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100'
               }`}
               id="resume-tab-image"
             >
@@ -69,8 +69,8 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               onClick={() => setActiveTab('interactive')}
               className={`flex items-center space-x-2 px-4 py-1.5 rounded-xl transition-all text-xs font-semibold cursor-pointer ${
                 activeTab === 'interactive'
-                  ? 'bg-white text-blue-500 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-white dark:bg-slate-700 text-blue-500 dark:text-blue-300 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100'
               }`}
               id="resume-tab-interactive"
             >
@@ -95,7 +95,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             ) : (
               <button
                 onClick={handlePrint}
-                className="flex items-center space-x-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-600 hover:bg-slate-100 transition-colors text-xs font-semibold cursor-pointer"
+                className="flex items-center space-x-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-xs font-semibold cursor-pointer"
                 id="resume-direct-print-btn"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
             <button
               onClick={onClose}
-              className="p-2 bg-slate-150 text-slate-650 hover:bg-slate-200 rounded-xl transition-all cursor-pointer"
+              className="p-2 bg-slate-150 dark:bg-slate-800 text-slate-650 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-all cursor-pointer"
               aria-label="Dismiss resume portal"
               id="close-resume-modal-btn"
             >
@@ -116,12 +116,12 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         </div>
 
         {/* Scrollable CV Document View */}
-        <div className="overflow-y-auto flex-grow font-sans text-slate-800 print:overflow-visible print:p-0 print:text-black bg-slate-50">
+        <div className="overflow-y-auto flex-grow font-sans text-slate-800 dark:text-slate-200 print:overflow-visible print:p-0 print:text-black dark:print:text-black bg-slate-50 dark:bg-slate-900 print:bg-white">
           
           {/* TAB 1: ACTUAL DOCUMENT IMAGE PREVIEW WITH SCROLLABLE EMBEDDED LIGHTBOX */}
           {activeTab === 'image' && (
             <div className="p-6 flex flex-col items-center justify-center space-y-6 print:hidden" id="resume-image-viewer">
-              <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200/60 max-w-xl group bg-white">
+              <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200/60 dark:border-slate-700 max-w-xl group bg-white dark:bg-slate-800">
                 <img
                   src={resumeImagePath}
                   alt="Wai Yan Htet Professional CV"
@@ -136,8 +136,8 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 </div>
               </div>
               <div className="text-center space-y-1.5 max-w-sm">
-                <p className="text-xs font-semibold text-slate-600 font-sans">Wai Yan Htet — Junior Software Developer CV</p>
-                <p className="text-[11px] text-slate-400 font-light">
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 font-sans">Wai Yan Htet — Junior Software Developer CV</p>
+                <p className="text-[11px] text-slate-400 dark:text-slate-500 font-light">
                   Click the blue button above to save the high fidelity image copy directly to your device.
                 </p>
               </div>
@@ -146,7 +146,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
           {/* TAB 2: PRISTINE INTERACTIVE PIXEL-PERFECT REPLICA WITH CLICKABLE LINK STREAMS */}
           {(activeTab === 'interactive' || typeof window === 'undefined') && (
-            <div className="p-8 sm:p-12 print:p-0 bg-white" id="resume-interactive-body">
+            <div className="p-8 sm:p-12 print:p-0 bg-white dark:bg-slate-900 print:bg-white" id="resume-interactive-body">
               <div className="max-w-3xl mx-auto border sm:border-slate-150 rounded-3xl overflow-hidden shadow-xs print:border-none print:shadow-none print:rounded-none">
                 
                 {/* 1. Header Profile segment */}

@@ -24,7 +24,7 @@ export default function Footer({ onScrollToTop }: FooterProps) {
   };
 
   return (
-    <footer className="bg-slate-900 text-slate-300 py-16 relative border-t border-slate-800 z-10" id="global-footer">
+    <footer className="bg-slate-900 dark:bg-slate-950 text-slate-300 py-16 relative border-t border-slate-800 dark:border-slate-800/70 z-10" id="global-footer">
       <div className="max-w-7xl mx-auto px-6 relative">
         
         <div className="flex flex-col md:flex-row justify-between items-center pb-12 border-b border-slate-800 gap-8">

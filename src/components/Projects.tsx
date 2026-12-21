@@ -116,15 +116,15 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-white z-10">
+    <section id="projects" className="py-24 relative overflow-hidden bg-white dark:bg-slate-900 z-10">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16" id="projects-header">
-          <h2 className="font-display font-medium text-4xl sm:text-5xl text-slate-800 tracking-tight mb-4">
+          <h2 className="font-display font-medium text-4xl sm:text-5xl text-slate-800 dark:text-slate-100 tracking-tight mb-4">
             Featured <span className="text-blue-400 font-bold">Projects</span>
           </h2>
-          <p className="text-slate-500 font-sans font-light text-base sm:text-lg leading-relaxed">
+          <p className="text-slate-500 dark:text-slate-400 font-sans font-light text-base sm:text-lg leading-relaxed">
             A showcase of my recent work across various domains, from web applications to mobile apps and developer tools.
           </p>
         </div>
@@ -137,8 +137,8 @@ export default function Projects() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-5 py-2 rounded-full font-sans text-sm font-semibold transition-all duration-200 cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-blue-400 text-white shadow-md shadow-blue-400/20'
-                  : 'bg-slate-100 text-slate-500 hover:text-slate-800 hover:bg-slate-200/70'
+                  ? 'bg-blue-400 text-white shadow-md shadow-blue-400/20 dark:bg-blue-500'
+                  : 'bg-slate-100 text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-700/70'
               }`}
               id={`tab-btn-${cat.toLowerCase().replace(' ', '-')}`}
             >
@@ -170,7 +170,7 @@ export default function Projects() {
             href="https://github.com/QaraEzio"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center space-x-2.5 px-8 py-3.5 bg-white border border-blue-300 hover:border-blue-400 text-blue-500 hover:text-blue-600 rounded-xl hover:bg-blue-50/20 shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer text-sm sm:text-base font-semibold"
+            className="flex items-center space-x-2.5 px-8 py-3.5 bg-white dark:bg-slate-800 border border-blue-300 hover:border-blue-400 text-blue-500 hover:text-blue-600 dark:text-blue-300 dark:hover:text-blue-200 rounded-xl hover:bg-blue-50/20 dark:hover:bg-blue-500/10 shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer text-sm sm:text-base font-semibold"
             id="view-all-github-btn"
           >
             <Github className="w-5 h-5 text-blue-400 hover:text-blue-500" />
@@ -199,7 +199,7 @@ export default function Projects() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 15 }}
                 transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-                className="bg-white rounded-3xl overflow-hidden w-full max-w-2xl shadow-2xl relative z-10 max-h-[90vh] flex flex-col"
+                className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden w-full max-w-2xl shadow-2xl relative z-10 max-h-[90vh] flex flex-col"
               >
                 {/* Header Graphic Cover */}
                 <div className="relative max-h-56 overflow-hidden bg-slate-150 flex-shrink-0">
@@ -232,24 +232,24 @@ export default function Projects() {
                 </div>
 
                 {/* Content Inner Area Scroll */}
-                <div className="p-6 overflow-y-auto space-y-6 flex-grow font-sans text-sm sm:text-base">
+                <div className="p-6 overflow-y-auto space-y-6 flex-grow font-sans text-sm sm:text-base dark:text-slate-200">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center space-x-1.5 mb-2.5">
-                      <Terminal className="w-4 h-4 text-slate-400" />
+                    <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center space-x-1.5 mb-2.5">
+                      <Terminal className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                       <span>Architecture & Overview</span>
                     </h4>
-                    <p className="text-slate-600 font-light leading-relaxed">
+                    <p className="text-slate-600 dark:text-slate-300 font-light leading-relaxed">
                       {activeProjectModal.longDescription || activeProjectModal.description}
                     </p>
                   </div>
 
                   {/* Highlights Bullet points */}
                   <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center space-x-1.5 mb-3">
-                      <Layers className="w-4 h-4 text-slate-400" />
+                    <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center space-x-1.5 mb-3">
+                      <Layers className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                       <span>Key Technical Integrations</span>
                     </h4>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-600 font-light">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-600 dark:text-slate-300 font-light">
                       {activeProjectModal.tags.map((tag, idx) => (
                         <li key={tag} className="flex items-center space-x-2 text-sm">
                           <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
@@ -260,7 +260,7 @@ export default function Projects() {
                   </div>
 
                   {/* Source Control & Demos */}
-                  <div className="pt-4 border-t border-slate-100 flex flex-wrap justify-between items-center gap-4 flex-shrink-0">
+                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap justify-between items-center gap-4 flex-shrink-0">
                     {/* <div className="flex items-center space-x-1.5 text-xs text-slate-400 font-mono">
                       <Code className="w-3.5 h-3.5" />
                       <span>Verified Sandbox Mock Release</span>
@@ -272,7 +272,7 @@ export default function Projects() {
                           href={activeProjectModal.githubUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center space-x-1.5 text-slate-600 hover:text-slate-900 font-medium text-sm border border-slate-200 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition-colors"
+                          className="flex items-center space-x-1.5 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium text-sm border border-slate-200 dark:border-slate-700 px-3.5 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                           id="modal-github-link"
                         >
                           <Github className="w-4 h-4" />
