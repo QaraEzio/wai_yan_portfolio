@@ -4,9 +4,11 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { FrostedFolderLookbook, FolderSheet } from './ui/frosted-folder-lookbook';
 import { Certificate } from '../types';
+import { useTheme } from '../lib/theme';
 import ctc_leadership from '../assets/images/ctc_leadership.jpg'
 
 export default function Certificates() {
+  const { isDark } = useTheme();
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [showMobileInfo, setShowMobileInfo] = useState(false);
 
@@ -91,14 +93,14 @@ export default function Certificates() {
   };
 
   return (
-    <section id="certificates" className="py-24 relative overflow-hidden bg-white z-10">
+    <section id="certificates" className="py-24 relative overflow-hidden bg-white dark:bg-slate-900 z-10">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-14" id="certificates-header">
-          <h2 className="font-display font-medium text-4xl sm:text-5xl text-slate-800 tracking-tight mb-4">
+          <h2 className="font-display font-medium text-4xl sm:text-5xl text-slate-800 dark:text-slate-100 tracking-tight mb-4">
             Certificates & <span className="text-blue-400 font-bold">Credentials</span>
           </h2>
-          <p className="text-slate-500 font-sans font-light text-base sm:text-lg leading-relaxed">
+          <p className="text-slate-500 dark:text-slate-400 font-sans font-light text-base sm:text-lg leading-relaxed">
             Open the interactive folder below to browse my verified technical certificates, then click any certificate to inspect its full details.
           </p>
         </div>
@@ -119,10 +121,11 @@ export default function Certificates() {
             background="transparent"
             height="clamp(460px, 68vh, 580px)"
             onSheetClick={handleSheetClick}
+            hintColor={isDark ? "rgba(226, 232, 240, 0.75)" : undefined}
           />
         </div>
 
-        <p className="text-center text-xs text-slate-400 font-mono mt-2 px-4 tracking-wide">
+        <p className="text-center text-xs text-slate-400 dark:text-slate-500 font-mono mt-2 px-4 tracking-wide">
           Tip: Click the folder to spread the certificates, then click any card for details.
         </p>
 

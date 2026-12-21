@@ -21,7 +21,7 @@ export default function FloatingBubbles() {
         <motion.div
           key={i}
           id={`bg-bubble-${i}`}
-          className={`absolute rounded-full sphere-float-shadow bg-gradient-to-tr from-cyan-100/50 via-blue-50/40 to-white/70 ${bubble.opacity} ${bubble.size}`}
+          className={`absolute rounded-full sphere-float-shadow bg-gradient-to-tr from-cyan-100/50 via-blue-50/40 to-white/70 dark:from-blue-500/15 dark:via-blue-400/10 dark:to-slate-700/20 ${bubble.opacity} ${bubble.size}`}
           style={{
             top: bubble.top,
             left: bubble.left,

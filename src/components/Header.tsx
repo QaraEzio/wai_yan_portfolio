@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowDownToLine, FileText } from 'lucide-react';
+import { Menu, X, FileText } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 interface HeaderProps {
   onResumeClick: () => void;
@@ -66,7 +67,7 @@ export default function Header({ onResumeClick }: HeaderProps) {
       id="main-navbar"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/85 backdrop-blur-md shadow-sm border-b border-blue-50/50 py-3'
+          ? 'bg-white/85 backdrop-blur-md shadow-sm border-b border-blue-50/50 py-3 dark:bg-[#0b0f19]/85 dark:border-slate-800/60 dark:shadow-slate-950/20'
           : 'bg-transparent py-5'
       }`}
     >
@@ -77,7 +78,7 @@ export default function Header({ onResumeClick }: HeaderProps) {
           className="flex items-center space-x-1 cursor-pointer group"
           id="navbar-logo-btn"
         >
-          <span className="font-display font-bold text-2xl tracking-tight text-slate-800 transition-colors duration-200 group-hover:text-slate-900">
+          <span className="font-display font-bold text-2xl tracking-tight text-slate-800 transition-colors duration-200 group-hover:text-slate-900 dark:text-slate-100 dark:group-hover:text-white">
             Wai Yan
           </span>
           <span className="font-display font-bold text-2xl text-blue-400 select-none">
@@ -94,7 +95,7 @@ export default function Header({ onResumeClick }: HeaderProps) {
               className={`font-sans text-sm font-medium transition-all duration-200 relative py-1 cursor-pointer ${
                 activeSection === item.id
                   ? 'text-blue-500'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
               }`}
               id={`nav-link-${item.id}`}
             >
@@ -106,11 +107,12 @@ export default function Header({ onResumeClick }: HeaderProps) {
           ))}
         </nav>
 
-        {/* Resume Action */}
-        <div className="hidden md:block">
+        {/* Resume Action + Theme Toggle */}
+        <div className="hidden md:flex items-center space-x-3">
+          <ThemeToggle id="desktop-theme-toggle" />
           <button
             onClick={onResumeClick}
-            className="flex items-center space-x-2 px-5 py-2 rounded-full border border-blue-300 text-blue-500 hover:bg-blue-50/50 transition-all duration-200 text-sm font-medium cursor-pointer"
+            className="flex items-center space-x-2 px-5 py-2 rounded-full border border-blue-300 text-blue-500 hover:bg-blue-50/50 transition-all duration-200 text-sm font-medium cursor-pointer dark:border-blue-500/50 dark:text-blue-300 dark:hover:bg-blue-500/10"
             id="desktop-resume-btn"
           >
             <FileText className="w-4 h-4" />
@@ -118,41 +120,44 @@ export default function Header({ onResumeClick }: HeaderProps) {
           </button>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg cursor-pointer"
-          aria-label="Toggle navigation menu"
-          id="mobile-menu-toggle"
-        >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Theme Toggle + Menu Toggle */}
+        <div className="flex items-center space-x-2 md:hidden">
+          <ThemeToggle id="mobile-theme-toggle" />
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg cursor-pointer dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800"
+            aria-label="Toggle navigation menu"
+            id="mobile-menu-toggle"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-100 absolute left-0 right-0 px-6 py-6 flex flex-col space-y-4 shadow-lg animate-fadeIn z-40">
+        <div className="md:hidden bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 absolute left-0 right-0 px-6 py-6 flex flex-col space-y-4 shadow-lg animate-fadeIn z-40">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
               className={`text-left font-sans text-base font-medium py-2 px-3 rounded-lg transition-colors duration-150 cursor-pointer ${
                 activeSection === item.id
-                  ? 'bg-blue-50/50 text-blue-600 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'bg-blue-50/50 text-blue-600 font-semibold dark:bg-blue-500/10 dark:text-blue-300'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
               }`}
               id={`mobile-link-${item.id}`}
             >
               {item.label}
             </button>
           ))}
-          <div className="pt-4 border-t border-slate-100">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
             <button
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 onResumeClick();
               }}
-              className="flex items-center justify-center space-x-2 w-full px-5 py-3 rounded-full border border-blue-300 text-blue-500 hover:bg-blue-50/50 transition-all duration-200 text-sm font-medium cursor-pointer"
+              className="flex items-center justify-center space-x-2 w-full px-5 py-3 rounded-full border border-blue-300 text-blue-500 hover:bg-blue-50/50 transition-all duration-200 text-sm font-medium cursor-pointer dark:border-blue-500/50 dark:text-blue-300 dark:hover:bg-blue-500/10"
               id="mobile-resume-btn"
             >
               <FileText className="w-4 h-4" />

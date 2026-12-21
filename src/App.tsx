@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import FloatingBubbles from './components/FloatingBubbles';
 import ResumeModal from './components/ResumeModal';
 import { AnimatePresence } from 'motion/react';
+import { ThemeProvider } from './lib/theme';
 
 export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -39,7 +40,8 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen text-slate-800 bg-[#f7fbfe] selection:bg-blue-150 selection:text-blue-900" id="applet-core-root">
+    <ThemeProvider>
+    <div className="relative min-h-screen text-slate-800 bg-[#f7fbfe] selection:bg-blue-150 selection:text-blue-900 dark:text-slate-200 dark:bg-[#0b0f19] dark:selection:bg-blue-500/30 dark:selection:text-blue-100 transition-colors duration-300" id="applet-core-root">
       
       {/* Background Graphic Ambient Bubbles (From designs) */}
       <FloatingBubbles />
@@ -87,5 +89,6 @@ export default function App() {
       </AnimatePresence>
 
     </div>
+    </ThemeProvider>
   );
 }
